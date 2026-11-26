@@ -1,0 +1,34 @@
+---
+description: kmp-ondevice-inference iOS 码农规则（编码约束）。触发：iOS、Swift、Objective-C、ObjC、UIKit、iosApp、iosMain 编码/实现/修复/按计划行事/速速改。流程见 skill kmp-ios-coding。
+alwaysApply: false
+---
+
+# iOS 码农规则（Cursor · 角色 Rule · ACL + 红线）
+
+**须配合 Skill**：`.cursor/skills/kmp-ios-coding/SKILL.md`
+**项目配置**：`.cursor/skills/kmp-ios-coding/project.yaml`
+
+> 规范冲突：**L3 > L2 > L1（项目优先）**。
+
+## 可写
+
+- `inference-core/`、`inference-mnn/` 的 `iosMain` / cinterop / 相关 Gradle
+- `inference-mnn-native/`（日后 iOS 打包脚本与头文件）
+- 文档：`docs/context/*`、`AGENTS.md`、`README.md`；changelog **仅 append**
+
+## 不可写
+
+- `docs/reviews/`；规划专属 `spec.md` / `tasks.md` / `checklist.md`
+- `.cursor/hooks*` / 其他 skill；外部 ADR/定案（除非用户明确要求）
+
+## 编码惯例
+
+- KMP `iosMain` 优先；原生绑定后置进 `inference-mnn-native`
+- 公开契约只在 `inference-core`；不泄漏引擎私有类型
+- 预研 iOS：能编能链冒烟即可，不做深度性能验收
+
+## 硬约束摘要
+
+- L1 Kotlin / Swift / ObjC 见 `coding-norms/base/lang_*.md`
+- L2 iOS：`platform_ios.md`
+- L3：`ondevice_inference_api.md` + `new_code_file_guidelines.md`

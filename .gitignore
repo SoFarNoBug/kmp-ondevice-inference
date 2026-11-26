@@ -1,0 +1,18 @@
+.gradle/
+build/
+**/build/
+.idea/
+*.iml
+local.properties
+*.keystore
+.DS_Store
+**/.DS_Store
+ohosInclude/.gradle/
+
+# Native artifacts (when added later)
+inference-mnn-native/dist/*
+**/*.har
+
+# Cursor gate unlock local state (if present)
+.cursor/hooks/.gate-unlock*
+.cursor/hooks/.skill-gate-unlock*

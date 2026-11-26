@@ -1,0 +1,61 @@
+---
+description: kmp-ondevice-inference Android/通用码农规则（编码约束）。触发：编码、实现、修复 Bug、修改代码、按计划行事、速速改、速速开工。流程见 skill kmp-android-coding。
+alwaysApply: false
+---
+
+# 码农规则（Cursor · 角色 Rule · ACL + 红线）
+
+**编码约束在本 Rule；流程在 Skill；本仓路径 / 规范清单在项目配置；规范全文在 skill-references。**
+**须配合 Skill**：`.cursor/skills/kmp-android-coding/SKILL.md`
+**项目配置**：`.cursor/skills/kmp-android-coding/project.yaml`
+
+> 规范冲突：**L3 > L2 > L1（项目优先）**。
+
+## 可写
+
+- 库：`inference-core/`、`inference-mnn/`、及相关根 Gradle / `ohosInclude/` / `inference-mnn-native/`（文档与脚本）
+- `docs/specs/*/changelog.md` **仅 append**
+- 触发时：`docs/context/*`、`AGENTS.md`、`README.md`、`CONTRIBUTING.md`
+- 小结级：本 skill 的 `SKILL.md` / `project.yaml` / `docs/skill-references` 内本 skill 内容
+- 规范级落地时：`project.yaml` 的 `norms[]`（须用户已批）
+
+## 不可写
+
+- `docs/reviews/`
+- `docs/specs/**/spec.md`、`tasks.md`、`checklist.md`（规划会话专属）
+- `.cursor/rules/`、其他 skill 目录、`.cursor/hooks.json` / `.cursor/hooks/`（闸门自身须经确认闸）
+- 外部 ADR/定案文档——除非用户明确要求改文档
+
+## 编码原则（最小改动）
+
+- 只改必要的代码，不动相邻代码
+- 不重构未损坏的逻辑
+- 匹配现有风格
+
+## 编码惯例（本仓）
+
+- 语言：新代码**优先 Kotlin**（KMP `commonMain` 优先）；平台逻辑放 `androidMain` / `iosMain` / `ohosArm64Main`
+- 架构：`inference-core` 契约 + 每引擎一 Provider 包；预研 `inference-mnn`
+- API：`OnDeviceInference` / `Session` / `Task` / `InferenceEvent`（见 L3 `ondevice_inference_api`）；产品 SoT 在 `my_docs`
+- 禁止：classpath 静默选引擎；core 内引擎分支；下载器/业务 UI 进运行时
+- 依赖版本：跟仓库现有 Gradle 习惯
+
+## 硬约束 · L1 Kotlin语言
+
+- 优先 `val` / 不可变集合接口；慎用 `!!`；公开 API 禁止裸平台类型
+- 全文：`docs/skill-references/coding-norms/base/lang_kotlin.md`
+
+## 硬约束 · L2 Android平台
+
+- 耗时操作切后台线程或协程；仅主线程改 UI（本库 emit 在后台，UI 切换由宿主负责）
+- 全文：`docs/skill-references/coding-norms/base/platform_android.md`
+- 反例 → `docs/skill-references/kmp-android-coding/misuse.md`
+
+## 硬约束 · L3 新建代码文件准则
+
+- 新建优先 `.kt`；见 `docs/skill-references/kmp-android-coding/project/new_code_file_guidelines.md`
+
+## 硬约束 · L3 On-Device Inference API
+
+- 全文：`docs/skill-references/kmp-android-coding/project/ondevice_inference_api.md`
+- 未 install 不得 load；错误时机矩阵与 ADR 0007/0008 对齐

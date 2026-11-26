@@ -1,0 +1,42 @@
+project_id: kmp-ondevice-inference
+role_rule: .cursor/rules/kmp-dev-ohos.mdc
+docs:
+  workflow_readme: docs/context/file-map.md
+  skill_changelog: docs/specs/kmp-ohos-coding/changelog.md
+  feature_changelog: docs/specs/<name>/changelog.md
+  tasks_optional: docs/specs/<name>/tasks.md
+  file_map: docs/context/file-map.md
+  context_glob: docs/context/*
+  reviews_dir: docs/reviews/
+  device_check_list_dir: docs/reviews/device-check-list/
+review_skill: ""
+version_counts: norms
+gate_on: meta_only
+sediment: on
+content_root: ../../../docs/skill-references/kmp-ohos-coding
+mounts:
+  anti_patterns: ../../../docs/skill-references/kmp-ohos-coding/misuse.md
+  backlog: ../../../docs/skill-references/kmp-ohos-coding/_backlog.md
+  sediment_process: ../../../docs/skill-references/templates/sediment_process.md
+  version_file: ../../../docs/skill-references/kmp-ohos-coding/_version.txt
+norms:
+  - id: lang_kotlin
+    title: Kotlin语言
+    layer: L1
+    ref: ../../../docs/skill-references/coding-norms/base/lang_kotlin.md
+  - id: lang_arkts
+    title: ArkTS语言
+    layer: L1
+    ref: ../../../docs/skill-references/coding-norms/base/lang_arkts.md
+  - id: platform_ohos
+    title: 鸿蒙平台
+    layer: L2
+    ref: ../../../docs/skill-references/coding-norms/base/platform_ohos.md
+  - id: new_code_file_guidelines
+    title: 新建代码文件准则
+    layer: L3
+    ref: ../../../docs/skill-references/kmp-ohos-coding/project/new_code_file_guidelines.md
+  - id: ondevice_inference_api
+    title: On-Device Inference API准则
+    layer: L3
+    ref: ../../../docs/skill-references/kmp-ohos-coding/project/ondevice_inference_api.md

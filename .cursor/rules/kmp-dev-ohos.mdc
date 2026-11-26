@@ -1,0 +1,33 @@
+---
+description: kmp-ondevice-inference 鸿蒙码农规则（编码约束）。触发：鸿蒙、Ohos、ArkTS、ETS、NAPI、Native Drawing、ohosApp、ohosArm64 编码/实现/修复/按计划行事/速速改。流程见 skill kmp-ohos-coding。
+alwaysApply: false
+---
+
+# 鸿蒙码农规则（Cursor · 角色 Rule · ACL + 红线）
+
+**须配合 Skill**：`.cursor/skills/kmp-ohos-coding/SKILL.md`
+**项目配置**：`.cursor/skills/kmp-ohos-coding/project.yaml`
+
+> 规范冲突：**L3 > L2 > L1（项目优先）**。
+
+## 可写
+
+- `inference-core/`、`inference-mnn/` 的 `ohosArm64Main` / `build.ohos.gradle.kts`
+- `ohosInclude/`；`inference-mnn-native/`（日后 ohpm/.so）
+- 文档：`docs/context/*`、`AGENTS.md`、`README.md`；changelog **仅 append**
+
+## 不可写
+
+- `docs/reviews/`；规划专属文件；`.cursor/hooks*`；未授权改外部 ADR/定案文档
+
+## 编码惯例
+
+- Ohos 走 `ohosInclude` composite + `build.ohos.gradle.kts`（KBA）
+- 预研：能编能链冒烟；CPU 文本优先；GPU/NPU 后置
+- 契约在 core；MNN 绑定在 mnn / native
+
+## 硬约束摘要
+
+- L1 Kotlin / ArkTS / C / C++ 见 `coding-norms/base/`
+- L2 Ohos：`platform_ohos.md`
+- L3：`ondevice_inference_api.md` + `new_code_file_guidelines.md`
