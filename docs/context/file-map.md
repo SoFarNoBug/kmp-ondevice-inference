@@ -12,8 +12,12 @@ kmp-ondevice-inference/
 │   ├── Task.kt / TextGeneration / KvMode.kt
 │   ├── InferenceEvent.kt / InferenceErrorCode.kt / InferenceException.kt
 │   └── Options.kt                # numThreads / maxTokens
-├── inference-mnn/src/commonMain/kotlin/.../mnn/MnnProvider.kt
-├── inference-mnn-native/         # native 后置
+├── inference-mnn/
+│   ├── commonMain/.../MnnProvider.kt / MnnNativeBridge (expect)
+│   ├── androidMain/.../MnnJni.kt / MnnNativeBridge.android
+│   └── androidInstrumentedTest/.../MnnTextLoopTest.kt
+├── inference-demo/               # Android Compose 样例 App（ADR 0010）
+├── inference-mnn-native/android/ # CMake + JNI；prebuilt/ 本机放置
 ├── ohosInclude/
 ├── docs/context/ / skill-references/
 └── .cursor/                      # kmp-*-coding 双闸
@@ -22,5 +26,8 @@ kmp-ondevice-inference/
 | 路径 | 说明 |
 | --- | --- |
 | `inference-core` | 公开契约 + 生命周期 |
-| `inference-mnn` | MNN Provider 桩（未链原生） |
+| `inference-mnn` | MNN Provider；Android 真链，其它端 LoadFailed |
+| `inference-demo` | Android Compose Demo；assets 模型由 Gradle 从 `.deps` 同步（gitignore） |
+| `inference-mnn-native` | 薄 JNI + 预编译 MNN 落点（gitignore） |
 | `commonTest` | FakeProvider 生命周期单测 |
+| `androidInstrumentedTest` | 有 prebuilt + `mnn.model.path` 才跑文本闭环 |

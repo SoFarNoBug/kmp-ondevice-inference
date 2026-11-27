@@ -9,10 +9,27 @@ local.properties
 **/.DS_Store
 ohosInclude/.gradle/
 
-# Native artifacts (when added later)
+# Local model / MNN checkout (not committed)
+.deps/
+
+# CMake / NDK build cache
+**/.cxx/
+
+# Demo model assets (synced from .deps by Gradle; do not commit weights)
+inference-demo/src/main/assets/mnn-model/**
+!inference-demo/src/main/assets/mnn-model/.gitkeep
+
+# Native artifacts
 inference-mnn-native/dist/*
+inference-mnn-native/android/prebuilt/include/**
+!inference-mnn-native/android/prebuilt/include/.gitkeep
+inference-mnn-native/android/prebuilt/jniLibs/**
+!inference-mnn-native/android/prebuilt/jniLibs/**/.gitkeep
 **/*.har
+**/*.so
 
 # Cursor gate unlock local state (if present)
 .cursor/hooks/.gate-unlock*
 .cursor/hooks/.skill-gate-unlock*
+.cursor/hooks/.gate-off
+.cursor/hooks/.skill-gate-off

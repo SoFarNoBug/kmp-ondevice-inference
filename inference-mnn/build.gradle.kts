@@ -1,4 +1,5 @@
 import com.vanniktech.maven.publish.SonatypeHost
+import java.util.Properties
 
 plugins {
     kotlin("multiplatform")
@@ -16,6 +17,17 @@ val groupId: String = findProperty("groupId") as? String
 group = groupId
 version = mavenVersion
 
+val nativeAndroidDir = rootProject.file("inference-mnn-native/android")
+val prebuiltInclude = File(nativeAndroidDir, "prebuilt/include/llm/llm.hpp")
+val prebuiltLib = File(nativeAndroidDir, "prebuilt/jniLibs/arm64-v8a/libMNN.so")
+val mnnPrebuiltReady = prebuiltInclude.isFile && prebuiltLib.isFile
+
+val localProps = Properties().apply {
+    val f = rootProject.file("local.properties")
+    if (f.isFile) f.inputStream().use { load(it) }
+}
+val mnnModelPath: String = localProps.getProperty("mnn.model.path", "")
+
 kotlin {
     androidTarget {
         compilerOptions {
@@ -31,13 +43,23 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             api(project(":inference-core"))
+            implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2")
         }
         androidMain.dependencies { }
+        val androidInstrumentedTest by getting {
+            dependencies {
+                implementation(kotlin("test"))
+                implementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.10.2")
+                implementation("androidx.test.ext:junit:1.2.1")
+                implementation("androidx.test:runner:1.6.2")
+            }
+        }
     }
 }
 
 android {
     namespace = "com.jlj.kmp.inference.mnn"
+    ndkVersion = "30.0.16248370"
     compileSdk {
         version = release(37) {
             minorApiLevel = 0
@@ -46,10 +68,37 @@ android {
     buildToolsVersion = "36.0.0"
     defaultConfig {
         minSdk = 21
+        buildConfigField("boolean", "MNN_PREBUILT_READY", mnnPrebuiltReady.toString())
+        buildConfigField("String", "MNN_MODEL_PATH", "\"${mnnModelPath.replace("\\", "\\\\").replace("\"", "\\\"")}\"")
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        ndk {
+            abiFilters += listOf("arm64-v8a")
+        }
+        if (mnnPrebuiltReady) {
+            externalNativeBuild {
+                cmake {
+                    cppFlags += listOf("-std=c++17", "-frtti", "-fexceptions")
+                    arguments += listOf("-DANDROID_STL=c++_shared")
+                }
+            }
+        }
+    }
+    buildFeatures {
+        buildConfig = true
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_1_8
         targetCompatibility = JavaVersion.VERSION_1_8
+    }
+    sourceSets.getByName("main").jniLibs.srcDir(File(nativeAndroidDir, "prebuilt/jniLibs"))
+    if (mnnPrebuiltReady) {
+        externalNativeBuild {
+            cmake {
+                path = File(nativeAndroidDir, "CMakeLists.txt")
+                // Use Kitware CMake from local.properties cmake.dir (SDK cmake optional).
+                version = "4.4.4"
+            }
+        }
     }
 }
 
@@ -78,5 +127,12 @@ mavenPublishing {
         scm {
             url.set("https://github.com/SoFarNoBug/kmp-ondevice-inference")
         }
+    }
+}
+
+tasks.register("printMnnNativeStatus") {
+    doLast {
+        logger.lifecycle("mnnPrebuiltReady=$mnnPrebuiltReady")
+        logger.lifecycle("mnn.model.path=${mnnModelPath.ifEmpty { "(empty)" }}")
     }
 }

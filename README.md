@@ -2,7 +2,9 @@
 
 KMP **端侧本地推理运行时**：`load(ModelRef)` → `run(Task)` → `Flow<InferenceEvent>`。
 
-预研交付：`inference-core`（契约）+ `inference-mnn`（MNN Provider）。公开 API 桩已按 Session / Provider 契约落地；真 MNN 原生绑定后置。
+预研交付：`inference-core`（契约）+ `inference-mnn`（MNN Provider，Android CPU 文本）。
+
+可选样例 App：`:inference-demo`（单轮文本 + 调试面板；**不是**产品级聊天壳）。
 
 ## Maven（规划）
 
@@ -19,9 +21,29 @@ Kotlin 包：`com.jlj.kmp.inference` / `com.jlj.kmp.inference.mnn`。
 ./gradlew :inference-core:compileDebugKotlinAndroid
 ./gradlew :inference-mnn:compileDebugKotlinAndroid
 ./gradlew :inference-core:jvmTest
+./gradlew :inference-mnn:printMnnNativeStatus
 ```
 
-Ohos 使用 `ohosInclude/` composite（`build.ohos.gradle.kts`）。原生落点见 `inference-mnn-native/`（尚未交付）。
+### Android Demo（`:inference-demo`）
+
+1. 按 [inference-mnn-native/README.md](inference-mnn-native/README.md) 放置 `libMNN.so` 与 `llm/llm.hpp`
+2. 下载模型到 `.deps/models/MNN-Pocket-0.3B-MNN/`（含 `config.json` / `llm.mnn` / `llm.mnn.weight` 等）  
+   例：`modelscope download --model MNN/MNN-Pocket-0.3B-MNN --local_dir .deps/models/MNN-Pocket-0.3B-MNN`
+3. `./gradlew :inference-demo:installDebug`（`preBuild` 会把模型同步进 gitignore 的 `assets/mnn-model/`）
+
+首次点 Generate 会解压 assets → `load` → `run`；之后 Session 保活。旋转不丢 Session；退出 `ViewModel` 时 `close`。
+
+### Android 真链仪器测（可选）
+
+1. 同上放置 prebuilt
+2. 根目录 `local.properties`：`mnn.model.path=/data/local/tmp/mnn-model/config.json`（需自行 `adb push`）
+3. `./gradlew :inference-mnn:assembleDebug :inference-mnn:connectedDebugAndroidTest`
+
+无 prebuilt / 无模型时仪器测试 **skip**，普通编译仍应通过。
+
+`ModelRef.path`：MNN LLM **`config.json`**（或模型目录）。
+
+Ohos 使用 `ohosInclude/` composite（`build.ohos.gradle.kts`）。
 
 ## 文档
 

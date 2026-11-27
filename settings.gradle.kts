@@ -23,3 +23,4 @@ dependencyResolutionManagement {
 rootProject.name = "kmp-ondevice-inference"
 include(":inference-core")
 include(":inference-mnn")
+include(":inference-demo")

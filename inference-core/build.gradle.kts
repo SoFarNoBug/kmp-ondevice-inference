@@ -44,6 +44,7 @@ kotlin {
 
 android {
     namespace = "com.jlj.kmp.inference"
+    ndkVersion = "30.0.16248370"
     compileSdk {
         version = release(37) {
             minorApiLevel = 0

@@ -4,7 +4,7 @@ layer: L3
 # On-Device Inference API 准则（L3）
 
 > 本文件为工程仓公开 API 编码红线摘要（对齐 ADR 0007–0009 定案）。
-> 实现落点：`OnDeviceInference` / `Provider` / `Session` / `ControlledSession` + `EngineRun`；MNN 桩 `MnnProvider`。
+> 实现落点：`OnDeviceInference` / `Provider` / `Session` / `ControlledSession` + `EngineRun`；`MnnProvider`（Android 真链 JNI，其它端 LoadFailed）。
 
 **级别**：核心规范（强制）。
 

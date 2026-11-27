@@ -27,12 +27,12 @@ node .cursor/hooks/skill-gate-unlock.mjs on
 
 ## 模块可写根
 
-- `inference-core/`、`inference-mnn/`
+- `inference-core/`、`inference-mnn/`、`inference-demo/`（Android Compose 样例）
 - `inference-mnn-native/`（原生后置）
 - `ohosInclude/`
 
 ## 非目标（预研）
 
 - 不在本仓强制拷贝整套 ADR
-- 不做 Demo App / 宿主 UI 框架 Module 包（有复用再抽）
-- 真 MNN 原生绑定后置
+- 不把 Demo UI 升格成产品契约；不做独立 `inference-kuikly`（有多宿主复用再抽）
+- Demo 不等于聊天 SDK / 下载器

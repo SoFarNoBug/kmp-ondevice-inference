@@ -4,8 +4,8 @@
 
 - 产品：**KMP On-Device Inference**（端侧本地推理运行时）
 - 仓库：本工程根目录
-- 模块：`:inference-core` / `:inference-mnn`；原生占位 `inference-mnn-native/`
-- 包名：`com.jlj.kmp.inference*`
+- 模块：`:inference-core` / `:inference-mnn` / `:inference-demo`（Android Compose 样例）；原生占位 `inference-mnn-native/`
+- 包名：`com.jlj.kmp.inference*`；Demo `com.jlj.kmp.inference.demo`
 - 产品决策与 ADR：预研阶段在独立文档工作区维护；本仓以代码与 [docs/context/](docs/context/) 为准，后续可迁入本仓 `docs/`
 - 产品名**不绑定**单一 UI 框架；可选宿主适配包后置
 
