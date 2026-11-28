@@ -1,5 +1,6 @@
 /**
- * Ohos / KBA composite build. Scaffold only — MNN native binding later.
+ * Ohos / KBA composite build.
+ * Smoke stub only — ohosArm64Main LoadFailed actual; MNN native binding later.
  */
 plugins {
     kotlin("multiplatform")
@@ -19,6 +20,7 @@ kotlin {
         val commonMain by getting {
             dependencies {
                 api(project(":inference-core"))
+                implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2")
             }
         }
         val androidMain by getting

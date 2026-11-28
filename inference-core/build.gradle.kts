@@ -31,6 +31,7 @@ kotlin {
     iosSimulatorArm64()
 
     sourceSets {
+        // Default hierarchy already provides iosMain over iosX64/Arm64/SimulatorArm64.
         commonMain.dependencies {
             api("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2")
         }

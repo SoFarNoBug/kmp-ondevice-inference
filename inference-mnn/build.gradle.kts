@@ -41,6 +41,7 @@ kotlin {
     iosSimulatorArm64()
 
     sourceSets {
+        // Default hierarchy already provides iosMain; stub lives under src/iosMain.
         commonMain.dependencies {
             api(project(":inference-core"))
             implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2")
