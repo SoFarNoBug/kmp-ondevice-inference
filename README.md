@@ -24,6 +24,23 @@ Kotlin 包：`com.jlj.kmp.inference` / `com.jlj.kmp.inference.mnn`。
 ./gradlew :inference-mnn:printMnnNativeStatus
 ```
 
+Windows / Linux：`kotlin.native.ignoreDisabledTargets=true`，iOS target 会 skip；本机只验 Android / jvm。
+
+### iOS 冒烟（需 macOS + Kotlin/Native）
+
+```bash
+./gradlew :inference-core:compileKotlinIosArm64 :inference-mnn:compileKotlinIosArm64
+# 或模拟器：
+./gradlew :inference-core:compileKotlinIosSimulatorArm64 :inference-mnn:compileKotlinIosSimulatorArm64
+```
+
+`inference-mnn` 的 `iosMain` 为 stub：`load` → `LoadFailed`（预研不链 MNN）。
+
+### Ohos 冒烟（需 KBA 工具链）
+
+宿主工程 `includeBuild("…/ohosInclude")`，模块走 `build.ohos.gradle.kts`（`ohosArm64`）。  
+`ohosArm64Main` 同为 LoadFailed stub；无 KBA 时不要声称已编过。
+
 ### Android Demo（`:inference-demo`）
 
 1. 按 [inference-mnn-native/README.md](inference-mnn-native/README.md) 放置 `libMNN.so` 与 `llm/llm.hpp`
@@ -42,8 +59,6 @@ Kotlin 包：`com.jlj.kmp.inference` / `com.jlj.kmp.inference.mnn`。
 无 prebuilt / 无模型时仪器测试 **skip**，普通编译仍应通过。
 
 `ModelRef.path`：MNN LLM **`config.json`**（或模型目录）。
-
-Ohos 使用 `ohosInclude/` composite（`build.ohos.gradle.kts`）。
 
 ## 文档
 

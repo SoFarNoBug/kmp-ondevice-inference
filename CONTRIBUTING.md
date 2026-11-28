@@ -11,8 +11,16 @@
 ./gradlew :inference-core:jvmTest
 ```
 
-3. iOS 目标需本机 Kotlin/Native 工具链；失败时可先忽略（`kotlin.native.ignoreDisabledTargets=true`）。
-4. Ohos：用 `ohosInclude/` 作 `includeBuild`，模块走 `build.ohos.gradle.kts`（需 KBA 工具链）。
+3. **iOS 冒烟（macOS）**：
+
+```bash
+./gradlew :inference-core:compileKotlinIosArm64 :inference-mnn:compileKotlinIosArm64
+# 或：compileKotlinIosSimulatorArm64
+```
+
+非 Mac 可忽略 iOS（`kotlin.native.ignoreDisabledTargets=true`）。`inference-mnn` iOS 为 LoadFailed stub。
+
+4. **Ohos 冒烟（KBA）**：宿主 `includeBuild("ohosInclude")`，模块 `build.ohos.gradle.kts` + `ohosArm64`；`ohosArm64Main` 为 LoadFailed stub。无 KBA 不验收编译。
 
 ## 模块边界
 
