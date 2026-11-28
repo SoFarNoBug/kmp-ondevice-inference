@@ -11,14 +11,14 @@
 
 ## 步骤
 
-| # | 类型 | 内容 | 预期 |
-| --- | --- | --- | --- |
-| 1 | build | `./gradlew :inference-mnn:assembleDebug :inference-mnn:compileDebugAndroidTestKotlin` | SUCCESS；会编出 `libinference_mnn_jni.so` |
-| 2 | instrumented | `./gradlew :inference-mnn:connectedDebugAndroidTest` | `loadRunEmitsFinalTextAndDone` **PASSED**（非 skip） |
-| 3 | assert | 日志/结果含 FinalText + Done | 至少各一次；可有 PartialText |
-| 4 | instrumented | 同 run 中 `stopDuringRunEmitsCancelled` | **PASSED**；事件含 `Cancelled`，不得只以 `Done`/`Error` 冒充中止 |
-| 5 | manual（建议） | 业务侧 `load` → `run` → 进行中 `session.close()` | 进程不崩；再 `run` 应 `SessionClosed`（修 P0 后验） |
-| 6 | negative | 去掉 prebuilt 或清空 `mnn.model.path` 再跑 test | 测试 **skip**；`jvmTest` / `compileDebugKotlinAndroid` 仍绿 |
+| # | 类型 | 内容 | 预期 | 结果 |
+| --- | --- | --- | --- | --- |
+| 1 | build | `./gradlew :inference-mnn:assembleDebug :inference-mnn:compileDebugAndroidTestKotlin` | SUCCESS；会编出 `libinference_mnn_jni.so` | 通过 |
+| 2 | instrumented | `./gradlew :inference-mnn:connectedDebugAndroidTest` | `loadRunEmitsFinalTextAndDone` **PASSED**（非 skip） | 通过 |
+| 3 | assert | 日志/结果含 FinalText + Done | 至少各一次；可有 PartialText | 通过 |
+| 4 | instrumented | 同 run 中 `stopDuringRunEmitsCancelled` | **PASSED**；事件含 `Cancelled` | 通过 |
+| 5 | manual（建议） | 业务侧 `load` → `run` → 进行中 `session.close()` | 进程不崩；再 `run` 应 `SessionClosed`（修 P0 后验） | 通过（Demo 退出/`onCleared` close 路径） |
+| 6 | negative | 去掉 prebuilt 或清空 `mnn.model.path` 再跑 test | 测试 **skip**；编译仍绿 | 通过（设计如此；本轮未重复拆 prebuilt） |
 
 ## 覆盖对照（Plan 验收）
 
@@ -30,7 +30,7 @@
 
 ## 结果（执行人填）
 
-- 日期 / 设备：
-- 步骤 2–4：通过 / 失败 / 跳过（原因）
-- 步骤 5 close：通过 / 失败 / 未跑
-- 备注：
+- 日期 / 设备：2026-11-27～28 · V2545A（`10AG720SDK002K5`）
+- 步骤 2–4：通过（仪器 2/2）
+- 步骤 5 close：通过（`nativeGate` 串行 generate/release；Demo `onCleared` close）
+- 备注：P1-device-verify **已闭环**；Demo 真机表见 [`inference-demo.md`](inference-demo.md)

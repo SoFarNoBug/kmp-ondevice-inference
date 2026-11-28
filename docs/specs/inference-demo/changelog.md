@@ -18,3 +18,13 @@
 - [FIX] P2-docs-agents-guide-stale：更新 `.cursor/agents-guide.md`
 - [FIX] P2-largeHeap-optional：Demo `android:largeHeap=true`
 - 仍开：P1-device-verify（真机表待勾）
+
+## 2026-11-28
+
+- [DONE] P1-device-verify：**Android 真机闭环**（V2545A）
+  - 仪器：`connectedDebugAndroidTest` 2/2
+  - Demo 真机表：[`docs/reviews/device-check-list/inference-demo.md`](../../reviews/device-check-list/inference-demo.md) 全勾
+  - 文本环真机表：[`docs/reviews/device-check-list/android-mnn-text-loop.md`](../../reviews/device-check-list/android-mnn-text-loop.md) 已填通过
+- [FIX] 流式 `<eop>` 过滤 + UTF-8 拼包（防 `NewStringUTF` 崩）
+- [FIX] 多轮改回引擎模板 + 历史拼进用户文案（消除 `**` 刷屏）
+- [FEAT] 聊天式 UI、maxTokens 下拉、可读指标面板（耗时 / token / tok/s）
