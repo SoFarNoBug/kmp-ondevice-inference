@@ -25,6 +25,8 @@ inference-mnn-native/android/prebuilt/include/**
 !inference-mnn-native/android/prebuilt/include/.gitkeep
 inference-mnn-native/android/prebuilt/jniLibs/**
 !inference-mnn-native/android/prebuilt/jniLibs/**/.gitkeep
+# Unstripped backups created by stripMnnPrebuiltJni / strip-prebuilt.ps1
+inference-mnn-native/android/prebuilt/jniLibs/**/.unstripped/
 **/*.har
 **/*.so
 

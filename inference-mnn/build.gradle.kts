@@ -137,3 +137,61 @@ tasks.register("printMnnNativeStatus") {
         logger.lifecycle("mnn.model.path=${mnnModelPath.ifEmpty { "(empty)" }}")
     }
 }
+
+/**
+ * llvm-strip --strip-debug on prebuilt jniLibs (libc++_shared / libMNN / …).
+ * Keeps first-run copies under jniLibs/arm64-v8a/.unstripped/.
+ */
+tasks.register("stripMnnPrebuiltJni") {
+    group = "build"
+    description = "strip-debug prebuilt arm64 .so under inference-mnn-native"
+    onlyIf { mnnPrebuiltReady }
+    doLast {
+        val jniDir = File(nativeAndroidDir, "prebuilt/jniLibs/arm64-v8a")
+        val sos = jniDir.listFiles()?.filter { it.isFile && it.name.endsWith(".so") }.orEmpty()
+        if (sos.isEmpty()) {
+            logger.lifecycle("stripMnnPrebuiltJni: no .so under ${jniDir.path}")
+            return@doLast
+        }
+        val ndkDirProp = localProps.getProperty("ndk.dir")?.trim().orEmpty()
+        val ndkRoot = when {
+            ndkDirProp.isNotEmpty() -> File(ndkDirProp)
+            else -> File(localProps.getProperty("sdk.dir"), "ndk/${android.ndkVersion}")
+        }
+        val prebuiltRoots = listOf(
+            "windows-x86_64",
+            "darwin-arm64",
+            "darwin-x86_64",
+            "linux-x86_64",
+        )
+        val stripExe = prebuiltRoots.asSequence().map { host ->
+            val base = File(ndkRoot, "toolchains/llvm/prebuilt/$host/bin")
+            listOf(File(base, "llvm-strip.exe"), File(base, "llvm-strip"))
+        }.flatten().firstOrNull { it.isFile }
+            ?: error("llvm-strip not found under NDK: ${ndkRoot.absolutePath}")
+
+        val backupDir = File(jniDir, ".unstripped")
+        backupDir.mkdirs()
+        sos.forEach { so ->
+            val bak = File(backupDir, so.name)
+            if (!bak.isFile) {
+                so.copyTo(bak, overwrite = false)
+                logger.lifecycle("stripMnnPrebuiltJni: backup ${so.name}")
+            }
+            val before = so.length()
+            exec {
+                commandLine(stripExe.absolutePath, "--strip-debug", so.absolutePath)
+            }
+            logger.lifecycle(
+                "stripMnnPrebuiltJni: ${so.name} %.2f MB -> %.2f MB".format(
+                    before / (1024.0 * 1024.0),
+                    so.length() / (1024.0 * 1024.0),
+                ),
+            )
+        }
+    }
+}
+
+tasks.matching { it.name == "preBuild" }.configureEach {
+    dependsOn("stripMnnPrebuiltJni")
+}

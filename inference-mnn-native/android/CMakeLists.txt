@@ -51,4 +51,13 @@ target_link_libraries(inference_mnn_jni
     ${log-lib}
 )
 
+# Drop DWARF only (--strip-debug); keeps more symbols than --strip-all for crash triage.
+if(CMAKE_STRIP)
+    add_custom_command(TARGET inference_mnn_jni POST_BUILD
+        COMMAND ${CMAKE_STRIP} --strip-debug -- "$<TARGET_FILE:inference_mnn_jni>"
+        COMMENT "strip-debug libinference_mnn_jni.so"
+        VERBATIM
+    )
+endif()
+
 # Ensure companion .so are packaged beside ours via jniLibs (Gradle copies prebuilt).

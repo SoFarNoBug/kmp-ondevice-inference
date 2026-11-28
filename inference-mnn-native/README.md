@@ -33,6 +33,16 @@ android/
 pwsh ./scripts/check-prebuilt.ps1
 ```
 
+5. **体积（推荐）**：对 `jniLibs/arm64-v8a/*.so` 做 `llvm-strip --strip-debug`（去 DWARF，保留更多符号便于排障）。  
+   `:inference-mnn` 的 `preBuild` 会跑 `stripMnnPrebuiltJni`；也可手动：
+
+```powershell
+pwsh ./scripts/strip-prebuilt.ps1
+```
+
+   首次 strip 会把原文件备份到 `jniLibs/arm64-v8a/.unstripped/`（已 gitignore 同目录策略：本地产物）。  
+   业务侧接入后 `libc++_shared.so` 大约从 ~9MB 降到 ~1.8MB 量级。
+
 ## 模型路径
 
 `ModelRef.path` 指向 MNN LLM **`config.json`**（或含该文件的模型目录；Kotlin 侧会解析）。
