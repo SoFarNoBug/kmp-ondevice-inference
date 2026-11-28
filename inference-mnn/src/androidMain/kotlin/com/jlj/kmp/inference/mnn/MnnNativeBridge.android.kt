@@ -19,6 +19,9 @@ internal actual object MnnNativeBridge {
     actual val isAvailable: Boolean
         get() = _loaded
 
+    actual val unavailableReason: String
+        get() = "MNN native library not linked (place prebuilt + rebuild)"
+
     actual fun open(configPath: String): Long {
         ensureLoaded()
         val errorOut = arrayOfNulls<String>(1)
@@ -94,7 +97,7 @@ internal actual object MnnNativeBridge {
         if (!_loaded) {
             throw InferenceException(
                 InferenceErrorCode.LoadFailed,
-                "MNN native library not linked (place prebuilt + rebuild)",
+                unavailableReason,
             )
         }
     }

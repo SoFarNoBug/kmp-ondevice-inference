@@ -38,8 +38,21 @@ Windows / Linux：`kotlin.native.ignoreDisabledTargets=true`，iOS target 会 sk
 
 ### Ohos 冒烟（需 KBA 工具链）
 
-宿主工程 `includeBuild("…/ohosInclude")`，模块走 `build.ohos.gradle.kts`（`ohosArm64`）。  
-`ohosArm64Main` 同为 LoadFailed stub；无 KBA 时不要声称已编过。
+`ohosArm64Main` 为 LoadFailed stub；无 KBA 时不要声称已编过。
+
+宿主 `settings.gradle.kts`（Kotlin 须带 `ohosArm64()` 的 KBA 发行版）：
+
+```kotlin
+includeBuild("../kmp-ondevice-inference/ohosInclude")
+```
+
+或在本仓用该 settings 作根（路径按本机调整）：
+
+```bash
+./gradlew -c ohosInclude/settings.gradle.kts \
+  :inference-core:compileKotlinOhosArm64 \
+  :inference-mnn:compileKotlinOhosArm64
+```
 
 ### Android Demo（`:inference-demo`）
 

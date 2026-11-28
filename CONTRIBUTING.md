@@ -20,7 +20,19 @@
 
 非 Mac 可忽略 iOS（`kotlin.native.ignoreDisabledTargets=true`）。`inference-mnn` iOS 为 LoadFailed stub。
 
-4. **Ohos 冒烟（KBA）**：宿主 `includeBuild("ohosInclude")`，模块 `build.ohos.gradle.kts` + `ohosArm64`；`ohosArm64Main` 为 LoadFailed stub。无 KBA 不验收编译。
+4. **Ohos 冒烟（KBA）**：`ohosArm64Main` 为 LoadFailed stub。无 KBA 不验收编译。
+
+```kotlin
+// 宿主 settings.gradle.kts
+includeBuild("../kmp-ondevice-inference/ohosInclude")
+```
+
+```bash
+# 或本仓直接指定 settings
+./gradlew -c ohosInclude/settings.gradle.kts \
+  :inference-core:compileKotlinOhosArm64 \
+  :inference-mnn:compileKotlinOhosArm64
+```
 
 ## 模块边界
 

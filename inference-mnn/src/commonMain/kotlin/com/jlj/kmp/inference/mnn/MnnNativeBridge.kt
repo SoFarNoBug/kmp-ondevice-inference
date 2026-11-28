@@ -8,6 +8,9 @@ package com.jlj.kmp.inference.mnn
 internal expect object MnnNativeBridge {
     val isAvailable: Boolean
 
+    /** Human-readable reason when [isAvailable] is false (platform-specific). */
+    val unavailableReason: String
+
     /**
      * @param configPath 已解析的 config.json 绝对路径
      * @return 原生句柄；失败抛 [com.jlj.kmp.inference.InferenceException]

@@ -55,7 +55,7 @@ class MnnProvider : Provider {
         if (!MnnNativeBridge.isAvailable) {
             throw InferenceException(
                 InferenceErrorCode.LoadFailed,
-                "MNN native library not linked (place prebuilt + rebuild)",
+                MnnNativeBridge.unavailableReason,
             )
         }
         val configPath = resolveConfigPath(path)

@@ -12,17 +12,20 @@ internal actual object MnnNativeBridge {
     actual val isAvailable: Boolean
         get() = false
 
+    actual val unavailableReason: String
+        get() = "MNN native is Android-only in pre-research (iOS stub)"
+
     actual fun open(configPath: String): Long {
         throw InferenceException(
             InferenceErrorCode.LoadFailed,
-            "MNN native is Android-only in pre-research",
+            unavailableReason,
         )
     }
 
     actual fun setConfig(handle: Long, json: String) {
         throw InferenceException(
             InferenceErrorCode.InferenceFailed,
-            "MNN native is Android-only in pre-research",
+            unavailableReason,
         )
     }
 
@@ -34,7 +37,7 @@ internal actual object MnnNativeBridge {
     ): Int {
         throw InferenceException(
             InferenceErrorCode.InferenceFailed,
-            "MNN native is Android-only in pre-research",
+            unavailableReason,
         )
     }
 
